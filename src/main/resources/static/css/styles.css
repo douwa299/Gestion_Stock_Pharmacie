@@ -1,0 +1,358 @@
+/* General styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+/* Link styles */
+a {
+    color: #3498db;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* Add product link */
+a[th\\:href*="add"] {
+    display: inline-block;
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+a[th\\:href*="add"]:hover {
+    background-color: #219a52;
+    text-decoration: none;
+}
+
+/* Table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Table header */
+thead {
+    background-color: #34495e;
+    color: white;
+}
+
+thead th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+/* Table body */
+tbody tr {
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+tbody tr:nth-child(even):hover {
+    background-color: #f1f3f4;
+}
+
+tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+/* Action links */
+td a {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+a[th\\:href*="edit"] {
+    background-color: #f39c12;
+    color: white;
+}
+
+a[th\\:href*="edit"]:hover {
+    background-color: #e67e22;
+    text-decoration: none;
+}
+
+a[th\\:href*="delete"] {
+    background-color: #e74c3c;
+    color: white;
+}
+
+a[th\\:href*="delete"]:hover {
+    background-color: #c0392b;
+    text-decoration: none;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    table {
+        font-size: 0.9em;
+    }
+
+    thead th, tbody td {
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+}
+
+/* Text alignment for specific columns */
+td:nth-child(1), /* ID */
+td:nth-child(4), /* Price */
+td:nth-child(5) { /* Barcode */
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+/* Make description column more readable */
+td:nth-child(3) {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* Form Styles */
+form {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Form labels */
+label {
+    display: inline-block;
+    width: 180px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    vertical-align: top;
+}
+
+/* Form inputs */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    width: calc(100% - 200px);
+    padding: 12px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #3498db;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Textarea specific styles */
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Select dropdown styles */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%23333' d='M2 0L0 2h4zm0 5L0 3h4z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    padding-right: 40px;
+}
+
+/* Button styles */
+button[type="submit"] {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 20px auto 0;
+    min-width: 150px;
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Back link */
+a[th\\:href*="/produits/view"] {
+    display: inline-block;
+    background-color: #95a5a6;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+a[th\\:href*="/produits/view"]:hover {
+    background-color: #7f8c8d;
+    text-decoration: none;
+}
+
+/* Form rows - for better spacing */
+form > br {
+    display: none;
+}
+
+/* Custom form layout without using <br> */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* Required field indicator */
+label[for]:after {
+    content: " *";
+    color: #e74c3c;
+}
+
+/* Validation styles */
+input:required,
+textarea:required,
+select:required {
+    border-left: 3px solid #3498db;
+}
+
+input:invalid:not(:focus),
+textarea:invalid:not(:focus) {
+    border-left-color: #e74c3c;
+}
+
+/* Hidden input styling */
+input[type="hidden"] {
+    display: none;
+}
+
+/* Responsive design for forms */
+@media (max-width: 768px) {
+    form {
+        padding: 20px;
+        margin: 0 auto 20px;
+    }
+
+    label {
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+        width: 100%;
+        display: block;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        margin: 20px 0 0 0;
+    }
+}
+
+/* Specific styles for edit page */
+h1:contains("Modifier") {
+    color: #f39c12;
+}
+
+/* Specific styles for add page */
+h1:contains("Ajouter") {
+    color: #27ae60;
+}

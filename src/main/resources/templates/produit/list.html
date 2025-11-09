@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Produits</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Liste des Produits</h1>
+<a th:href="@{/produits/view/add}">Ajouter un produit</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Description</th>
+        <th>Prix</th>
+        <th>Code Barre</th>
+        <th>Date Expiration</th>
+        <th>Catégorie</th>
+        <th>Fournisseur</th>
+        <th>Détails</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${produits}">
+        <td th:text="${p.id}">1</td>
+        <td th:text="${p.nom}">Nom</td>
+        <td th:text="${p.description}">Description</td>
+        <td th:text="${p.prix}">0.0</td>
+        <td th:text="${p.codeBarre}">123456</td>
+        <td th:text="${p.dateExpiration}">2025-12-31</td>
+        <td th:text="${p.categorie != null ? p.categorie.nom : 'N/A'}">Catégorie</td>
+        <td th:text="${p.fournisseur != null ? p.fournisseur.nom : 'N/A'}">Fournisseur</td>
+        <td th:text="${p.detail != null ? p.detail.composition + ' / ' + p.detail.dosage : 'N/A'}">Détails</td>
+        <td>
+            <a th:href="@{|/produits/view/edit/${p.id}|}">Edit</a> |
+            <a th:href="@{|/produits/view/delete/${p.id}|}" onclick="return confirm('Supprimer ce produit ?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+
+
